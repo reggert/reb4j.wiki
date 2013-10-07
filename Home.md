@@ -1,1 +1,1 @@
-Welcome to the reb4j wiki!
+The user guide can be found [here](wiki/Usage).
