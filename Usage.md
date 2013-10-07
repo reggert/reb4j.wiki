@@ -1,19 +1,19 @@
 The general process of using **reb4j** consists of building up an
 expression from sub-expressions, then calling the 
-[toPattern](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Expression.html#toPattern(\))
+[`toPattern`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Expression.html#toPattern(\))
 method of the constructed expression in order to compile the expression.
 	
 Expressions are represented by the 
-[Expression](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Expression.html) interface, instances of
+[`Expression`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Expression.html) interface, instances of
 which are immutable after being constructed, which allows a single
 instance to be re-used as a sub-expression in many different expressions.
 	
 There is one implementing class, 
-[CharClass](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html), which
+[`CharClass`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html), which
 represents the specialized case of character classes (usually represented 
 in regular expressions as ranges of characters surrounded by square
 brackets.  Character classes (instances of 
-[CharClass](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html)) may be 
+[`CharClass`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html)) may be 
 composed from other character classes, and larger expressions may be
 composed from character classes, but character classes cannot be
 composed from non-character class expressions (hence the need for a
@@ -22,7 +22,7 @@ separate class to distinguish them).
 # Expression Types
 	
 **reb4j** provides the means to programmatically utilize any of the features of the 
-[java.util.regex.Pattern](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html)
+[`java.util.regex.Pattern`](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html)
 class.  As such, there are many ways to build up regular expressions 
 from their elemental parts.
 	
@@ -30,9 +30,9 @@ from their elemental parts.
 	
 The simplest type of sub-expression you are likely to need is a 
 basic string or a single character match.  **reb4j** makes this easy with the static 
-[Literal.literal(String)](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Literal.html#literal(java.lang.String\))
+[`Literal.literal(String)`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Literal.html#literal(java.lang.String\))
 and
-[Literal.literal(char)](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Literal.html#literal(char\))
+[`Literal.literal(char)`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Literal.html#literal(char\))
 methods.
 			
 	final StringLiteral aBunchOfBracketsFollowedByAnA = Literal.literal("[[[[[A");
@@ -48,7 +48,7 @@ order in the input.  **reb4j** provides both a static and a
 non-static method for accomplishing this.
 	
 The non-static 
-[Sequenceable.andThen](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Sequenceable.html#andThen(net.sourceforge.reb4j.Sequenceable\))
+[`Sequenceable.andThen`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Sequenceable.html#andThen(net.sourceforge.reb4j.Sequenceable\))
 method allows you to define a sequence of sub-expressions by chaining.
 
 	final Literal ab = Literal.literal("ab");
@@ -56,7 +56,7 @@ method allows you to define a sequence of sub-expressions by chaining.
 	final Sequence abcd = ab.andThen(cd);
 			
 However, the static 
-[Sequence.sequence](http://reb4j.sourceforge.net/apidocs/io/github/reggert/reb4j/Sequence.html#sequence(net.sourceforge.reb4j.Sequenceable, net.sourceforge.reb4j.Sequenceable, net.sourceforge.reb4j.Sequenceable...\))
+[`Sequence.sequence`](http://reb4j.sourceforge.net/apidocs/io/github/reggert/reb4j/Sequence.html#sequence(net.sourceforge.reb4j.Sequenceable, net.sourceforge.reb4j.Sequenceable, net.sourceforge.reb4j.Sequenceable...\))
 method is likely to be more convenient when dealing with sequences 
 consisting of more than two sub-expressions.
 
@@ -73,9 +73,9 @@ alternates, with the composed expression representing the logical
 OR of the subexpressions.  In regular expressions, this is
 indicated by the `|` character.  In **reb4j**, it is accomplished
 using the 
-[Alternative.or](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Alternative.html#or(net.sourceforge.reb4j.Alternative\))
+[`Alternative.or`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Alternative.html#or(net.sourceforge.reb4j.Alternative\))
 method or the static
-[Alternation.alternatives](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Alternation.html#alternatives(net.sourceforge.reb4j.Alternative, net.sourceforge.reb4j.Alternative net.sourceforge.reb4j.Alternative...\))
+[`Alternation.alternatives`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Alternation.html#alternatives(net.sourceforge.reb4j.Alternative, net.sourceforge.reb4j.Alternative net.sourceforge.reb4j.Alternative...\))
 method.
 			
 	final Literal a = Literal.string("a");
@@ -95,19 +95,19 @@ multiple times.  This is expressed using quantifiers.
 The most fundamental type of quantifier is the Kleene Star, which is indicated by an asterisk (`*`) in most regular
 expression languages.  It indicates that the preceding sub-expression may appear zero or more times in a row.
 **reb4j** supports this with the 
-[Quantifiable.anyTimes](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html#anyTimes(\))
+[`Quantifiable.anyTimes`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html#anyTimes(\))
 methods.
 
 	final CharLiteral a = Literal.literal('a');
 	final Quantified zeroOrMore_a = a.anyTimes();
 
 Note that not all expression types can be quantified, and therefore not all implementations of
-[Expression](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Expression.html)s
+[`Expression`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Expression.html)s
 implement
-[Quantifiable](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html).
+[`Quantifiable`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html).
 However, any expression that is not quantifiable on its own can be quantified 
 by first wrapping it in a grouping using one of the various static methods of 
-the [Group](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Group.html) class.
+the [`Group`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Group.html) class.
 
 	final StringLiteral abc = Literal.literal("abc");
 	final Quantified zeroOrMore_abc = Group.nonCapturing(abc).anyTimes();
@@ -118,7 +118,7 @@ As an extension to the Kleene Star, most regular expression
 languages support a means to indicate that an expression must
 appear at least once.  This is typically done with the plus (`+`)
 operator.  **reb4j** provides support for this with the
-[Quantifiable.atLeastOnce](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html#atLeastOnce(\))
+[`Quantifiable.atLeastOnce`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html#atLeastOnce(\))
 method.
 				
 	final CharLiteral a = Literal.literal('a');
@@ -128,7 +128,7 @@ method.
 
 It is also possible to indicate that a sub-expression may appear exactly once or not at all, using the ? operator.
 **reb4j** provides for this with the 
-[Quantifiable.optional](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html#optional(\))
+[`Quantifiable.optional`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html#optional(\))
 method.
 				
 	final StringLiteral toBe = Quantifiable.literal("to be");
@@ -136,17 +136,17 @@ method.
 
 ### Bounded Repetition
 
-The [Pattern](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html) class allows for a specific number of repetitions or range of 
+The [`Pattern`](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html) class allows for a specific number of repetitions or range of 
 repetitions to be specified by enclosing the bounds in curly braces (`{}`), and in the case of a range of values, separating 
 the minimum and maximum counts with a comma (`,`), possibly omitting either bound.  **reb4j** supports all possibilities
 with a range of non-static methods.
 	
-The [Quantifiable.repeat(int)](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html#repeat(int\))
+The [`Quantifiable.repeat(int)`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html#repeat(int\))
 method can be used to specify an exact number of repetitions. Its overloaded form,
-[Quantifiable.repeat(int, int)](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html#repeat(int, int\))
+[`Quantifiable.repeat(int, int)`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html#repeat(int, int\))
 can be used to indicate minimum and maximum numbers of repetitions.
 
-The [Quantifiable.atLeast(int)](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html#atLeast(int\))
+The [`Quantifiable.atLeast(int)`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html#atLeast(int\))
 method can be used to specify a minimum number of repetitions with no maximum.
 	
 Examples of the use of each of these are shown below.
@@ -159,15 +159,15 @@ Examples of the use of each of these are shown below.
 
 ## Capturing Groups
 
-The [Pattern](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html) class allows you to indicate (using unqualified parentheses)
+The [`Pattern`](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html) class allows you to indicate (using unqualified parentheses)
 sub-expressions that are to be used as "capturing groups".  These groups are implicitly numbered in the order they appear in the
 regular expression, and, if they match, the segments of the input that matched each group can be independently obtained.
 To designate a sub-expression as a capturing group with **reb4j**, use the static
-[Group.capture](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Group.html#capture(\)) method.
+[`Group.capture`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Group.html#capture(\)) method.
 Be sure to pay attention to how your final expression is constructed.
 The groups will be numbered according to the order in which they begin in the final regular expression, which is not necessarily the same as
 the order you invoke the
-[Group.capture](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Group.html#capture(\)) method.
+[`Group.capture`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Group.html#capture(\)) method.
 	
 	final Quantified ABCs = Group.nonCapturing(Literal.literal("ABC")).atLeastOnce();
 	final Quantified oneTwoThrees = Literal.literal("123").atLeastOnce();
@@ -182,31 +182,31 @@ the order you invoke the
 ## Character Classes
 		
 It is often necessary to define a sub-expression that will match many occurrences of any of a set of characters through the use of "character classes". The
-[Pattern](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html) class provides a number of predefined character classes, as well as
+[`Pattern`](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html) class provides a number of predefined character classes, as well as
 provides a facility to define custom character classes by enclosing characters, ranges of characters, or character classes in square brackets.
 Since character classes may be composed from other character classes, **reb4j** provides a separate class,
-[CharClass](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html), which
+[`CharClass`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html), which
 contains static methods for working	with character classes.  Note that 
-[CharClass](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html) implements 
-[Expression](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Expression.html) and its 
+[`CharClass`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html) implements 
+[`Expression`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Expression.html) and its 
 sub-interfaces, so instances may be used in any context in which an 
 [Expression](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Expression.html) would be valid.
 	
 ### Predefined Classes
 
-The [CharClass](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html) class
+The [`CharClass`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html) class
 provides constants that represent the various predefined character classes that the 
-[Pattern](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html) class supports.  Examples of these include
-[CharClass.Perl.DIGIT](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.Perl.html#DIGIT),
+[`Pattern`](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html) class supports.  Examples of these include
+[`CharClass.Perl.DIGIT`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.Perl.html#DIGIT),
 which corresponds to the Perl-style regular expression `\d` (representing a digit), and 
-[CharClass.Posix.ALNUM](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.Posix.html#ALNUM),
+[`CharClass.Posix.ALNUM`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.Posix.html#ALNUM),
 which corresponds to the POSIX named character class expression `\p{Alnum}`.
 Consult the Javadocs for the complete list of available constants.
 	
 ### Lists of Characters
 
 To define a character class that will match any of a series of characters, simply pass those characters to the 
-the [CharClass.characters](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html#characters(char, char, char...\))
+the [`CharClass.characters`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html#characters(char, char, char...\))
 method. 
 	
 	final MultiChar abc = CharClass.characters('a', 'b', 'c');
@@ -214,21 +214,21 @@ method.
 ### Character Ranges
 
 To define a character class that matches any characters whose ordinal values are between a minimum and maximum character (inclusive), use the
-[CharClass.range](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html#range(char, char\))
+[`CharClass.range`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html#range(char, char\))
 method, which may also accept an optional <negate> parameter.
 	
 	final CharRange a_thru_m = CharClass.range('a', 'm');
 
 ### Composing Character Classes
 
-Instances of [CharClass](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html)
+Instances of [`CharClass`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html)
 may be built from other instances.
 	
 #### Negation
 
 To construct a character class that will match any character that is <not>
 in another character specified character class, use the 
-[CharClass.negated](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html#negated(\))
+[`CharClass.negated`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html#negated(\))
 method.
 	
 	final PredefinedClass notALetter = CharClass.Posix.ALPHA.negated();
@@ -237,7 +237,7 @@ method.
 
 To construct a character class that will match any character that would be
 matched by two or more other character classes, use the
-[CharClass.union](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html#union(net.sourceforge.reb4j.CharClass\))
+[`CharClass.union`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html#union(net.sourceforge.reb4j.CharClass\))
 method.
 	
 	final CharClass oneThruFive = CharClass.range('1, 5');
@@ -248,7 +248,7 @@ method.
 
 To construct a character class that will match only those characters that
 appear in all of several other character classes, use the
-[CharClass.intersect](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/CharClass.html#intersect(net.sourceforge.reb4j.CharClass\))
+[`CharClass.intersect`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/CharClass.html#intersect(net.sourceforge.reb4j.CharClass\))
 method.
 	
 	final CharClass vowels = 
@@ -259,11 +259,11 @@ method.
 	
 Sometimes it may be useful to include a regular expression that has
 already been compiled into a
-[Pattern](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html)
+[`Pattern`](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html)
 object as a sub-expression in an expression constructed by **reb4j**.
 This can be accomplished using the 
-[Adopted.fromPattern](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Adopted.html#fromPattern(java.util.regex.Pattern\))
+[`Adopted.fromPattern`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Adopted.html#fromPattern(java.util.regex.Pattern\))
 method, which accepts a
-[Pattern](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html) as an argument and constructs a new 
-[Expression](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Expression.html) from it.
+[`Pattern`](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html) as an argument and constructs a new 
+[`Expression`](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Expression.html) from it.
 
