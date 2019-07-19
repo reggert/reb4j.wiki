@@ -56,7 +56,7 @@ method allows you to define a sequence of sub-expressions by chaining.
 	final Sequence abcd = ab.andThen(cd);
 			
 However, the static 
-[Sequence.sequence](http://reb4j.sourceforge.net/apidocs/io/github/reggert/reb4j/Sequence.html#sequence(io.github.reggert.reb4j.Sequenceable, io.github.reggert.reb4j.Sequenceable, io.github.reggert.reb4j.Sequenceable...))
+[Sequence.sequence](http://reb4j.sourceforge.net/apidocs/io/github/reggert/reb4j/Sequence.html#sequence(io.github.reggert.reb4j.Sequenceable,io.github.reggert.reb4j.Sequenceable,io.github.reggert.reb4j.Sequenceable...))
 method is likely to be more convenient when dealing with sequences 
 consisting of more than two sub-expressions.
 
