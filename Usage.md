@@ -248,7 +248,7 @@ method.
 
 To construct a character class that will match only those characters that
 appear in all of several other character classes, use the
-[CharClass.intersect](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/CharClass.html#intersect(io.github.reggert.reb4j.CharClass\))
+[CharClass.intersect](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/CharClass.html#intersect(io.github.reggert.reb4j.CharClass))
 method.
 	
 	final CharClass vowels = 
