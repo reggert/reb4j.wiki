@@ -143,7 +143,7 @@ with a range of non-static methods.
 	
 The [Quantifiable.repeat(int)](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html#repeat(int))
 method can be used to specify an exact number of repetitions. Its overloaded form,
-[Quantifiable.repeat(int, int)](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html#repeat(int, int))
+[Quantifiable.repeat(int, int)](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html#repeat(int,int))
 can be used to indicate minimum and maximum numbers of repetitions.
 
 The [Quantifiable.atLeast(int)](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Quantifiable.html#atLeast(int))
