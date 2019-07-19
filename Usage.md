@@ -206,7 +206,7 @@ Consult the Javadocs for the complete list of available constants.
 ### Lists of Characters
 
 To define a character class that will match any of a series of characters, simply pass those characters to the 
-the [CharClass.characters](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html#characters(char, char, char...))
+the [CharClass.characters](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html#characters(char,char,char...))
 method. 
 	
 	final MultiChar abc = CharClass.characters('a', 'b', 'c');
@@ -214,7 +214,7 @@ method.
 ### Character Ranges
 
 To define a character class that matches any characters whose ordinal values are between a minimum and maximum character (inclusive), use the
-[CharClass.range](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html#range(char, char))
+[CharClass.range](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/charclass/CharClass.html#range(char,char))
 method, which may also accept an optional <negate> parameter.
 	
 	final CharRange a_thru_m = CharClass.range('a', 'm');
