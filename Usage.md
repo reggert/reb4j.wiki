@@ -75,7 +75,7 @@ indicated by the `|` character.  In **reb4j**, it is accomplished
 using the 
 [Alternative.or](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Alternative.html#or(io.github.reggert.reb4j.Alternative))
 method or the static
-[Alternation.alternatives](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Alternation.html#alternatives(io.github.reggert.reb4j.Alternative, io.github.reggert.reb4j.Alternative io.github.reggert.reb4j.Alternative...))
+[Alternation.alternatives](http://reggert.github.io/reb4j/apidocs/io/github/reggert/reb4j/Alternation.html#alternatives(io.github.reggert.reb4j.Alternative,io.github.reggert.reb4j.Alternative,io.github.reggert.reb4j.Alternative...))
 method.
 			
 	final Literal a = Literal.string("a");
